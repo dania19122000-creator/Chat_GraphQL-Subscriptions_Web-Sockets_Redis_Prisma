@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: nest-postgres
+    restart: always
+    ports:
+      - "5433:5432"  # ← маппинг на 5433, чтобы не конфликтовать с локальным Postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: nest_todo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    container_name: nest-redis
+    restart: always
+    ports:
+      - "6379:6379"  # ← стандартный порт Redis
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes  # ← сохранять данные на диск
+
+volumes:
+  postgres_data:
+  redis_data:  # ← добавляем volume для Redis
